@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"log"
 	"mcp-northwind/internal/domain"
+	"strings"
 )
 
 type Repository struct {
@@ -121,4 +122,67 @@ func (r *Repository) GetTablesExceptOne(ctx context.Context, excludeTable string
 	}
 
 	return list, nil
+}
+
+// ---------------------------------------------------------------------
+// executes SQL SELECT or WITH query and returns the result
+// ---------------------------------------------------------------------
+func (r *Repository) ExecuteReadOnlySQL(ctx context.Context, sqlQuery string, limit int) ([]map[string]any, error) {
+
+	// Adjust limit to be within the allowed range
+	if limit <= 0 {
+		limit = 50
+	}
+	if limit > 200 {
+		limit = 200
+	}
+
+	cleanSQL := strings.TrimSuffix(strings.TrimSpace(sqlQuery), ";")
+	wrapped := fmt.Sprintf("SELECT * FROM (%s) AS q LIMIT ?", cleanSQL)
+
+	rows, err := r.DB.QueryContext(ctx, wrapped, limit)
+	if err != nil {
+		log.Printf("[ERROR] ExecuteReadOnlySQL: Error executing SQL query(%s): %v", wrapped, err)
+		return nil, err
+	}
+	defer rows.Close()
+
+	cols, err := rows.Columns()
+	if err != nil {
+		log.Printf("[ERROR] ExecuteReadOnlySQL: Error getting columns: %v", err)
+		return nil, err
+	}
+
+	var records []map[string]any
+	for rows.Next() {
+		vals := make([]any, len(cols))
+		ptrs := make([]any, len(cols))
+
+		for i := range vals {
+			ptrs[i] = &vals[i]
+		}
+
+		if err := rows.Scan(ptrs...); err != nil {
+			log.Printf("[ERROR] ExecuteReadOnlySQL: Error scanning rows: %v", err)
+			return nil, err
+		}
+
+		rowMap := make(map[string]any, len(cols))
+		for i, col := range cols {
+			if b, ok := vals[i].([]byte); ok {
+				rowMap[col] = string(b)
+			} else {
+				rowMap[col] = vals[i]
+			}
+		}
+		records = append(records, rowMap)
+	}
+
+	if err := rows.Err(); err != nil {
+		log.Printf("[ERROR] ExecuteReadOnlySQL: Error after for rows.Next(): %v", err)
+		return nil, err
+	}
+
+	return records, nil
+
 }

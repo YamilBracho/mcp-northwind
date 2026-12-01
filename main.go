@@ -60,6 +60,14 @@ func main() {
 		handlers.DescribeTableRelationsToolHandler)
 	log.Println("[INFO] DescribeTableRelationsToolHandler registered.")
 
+	mcp.AddTool(server,
+		&mcp.Tool{
+			Name:        "query_sqlite",
+			Description: "Run a read-only SELECT or WITH query against Northwind SQLite",
+		},
+		handlers.ExecuteReadOnlySQLToolHandler)
+	log.Println("[INFO] ExecuteReadOnlySQLToolHandler registered.")
+
 	// -----------------------------------------------------------------
 	// Start server in (stdio)
 	// -----------------------------------------------------------------

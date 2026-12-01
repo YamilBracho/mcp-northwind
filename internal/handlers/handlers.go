@@ -19,10 +19,6 @@ import (
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 )
 
-type Handler struct {
-	repository *database.Repository
-}
-
 type TableInput struct {
 	Table string `json:"table" jsonschema:"Exact table name, for example Customers or Orders"`
 }
@@ -32,6 +28,13 @@ type QueryInput struct {
 	Limit int    `json:"limit,omitempty" jsonschema:"Maximum rows to return (default 50, max 200)"`
 }
 
+type Handler struct {
+	repository *database.Repository
+}
+
+// ---------------------------------------------------------------------
+// Creates new Handler instance with the provided repository
+// ---------------------------------------------------------------------
 func NewHandler(repository *database.Repository) *Handler {
 	return &Handler{
 		repository: repository,
@@ -122,6 +125,28 @@ func (h *Handler) DescribeTableRelationsToolHandler(ctx context.Context, req *mc
 	}
 
 	payload, _ := json.MarshalIndent(result, "", "  ")
+	return &mcp.CallToolResult{
+		Content: []mcp.Content{&mcp.TextContent{Text: string(payload)}},
+	}, nil, nil
+
+}
+
+// ---------------------------------------------------------------------
+// executes SQL SELECT or WITH query and returns the result
+// ---------------------------------------------------------------------
+func (h *Handler) ExecuteReadOnlySQLToolHandler(ctx context.Context, req *mcp.CallToolRequest, input QueryInput) (*mcp.CallToolResult, any, error) {
+	if err := utils.IsReadOnlySQL(input.SQL); err != nil {
+		log.Printf("[ERROR] ExecuteReadOnlySQLToolHandler: Error in SQL query(%s): %v", input.SQL, err)
+		return nil, nil, err
+	}
+
+	records, err := h.repository.ExecuteReadOnlySQL(ctx, input.SQL, input.Limit)
+	if err != nil {
+		log.Printf("[ERROR] ExecuteReadOnlySQLToolHandler: Error executing SQL query(%s): %v", input.SQL, err)
+		return nil, nil, err
+	}
+
+	payload, _ := json.MarshalIndent(records, "", "  ")
 	return &mcp.CallToolResult{
 		Content: []mcp.Content{&mcp.TextContent{Text: string(payload)}},
 	}, nil, nil
