@@ -19,3 +19,10 @@
 # Operating system
 .DS_Store
 Thumbs.db
+
+# database
+*.db
+
+#additional files
+*.docx
+.~lock.*#
