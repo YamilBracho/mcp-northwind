@@ -1,0 +1,34 @@
+1) sqlite driver 
+go get modernc.org/sqlite
+
+2) SDK MCP 
+go get github.com/mark3labs/mcp-go
+
+
+3) Generar executable
+go build -o mcp-northwind.exe 
+
+4) Execute MCp Inspector
+ npx @modelcontextprotocol/inspector ./mcp-northwind
+
+5) apply go fmt to all project 
+   go fmt ./...
+
+6) Check compilation errors 
+   go build ./...
+
+7) run tests 
+   go test ./...
+
+8) Identify files nto formatted 
+   gofmt -l .
+
+9) gofmt -w . formats all Go files recursively.
+
+10) . Restart the Go language server
+1. Press Ctrl + Shift + P.
+2. Search for Go: Restart Language Server.
+3. Select it and wait a few seconds.
+
+11) List go source file in each package 
+go list -f '{{.GoFiles}}' ./...

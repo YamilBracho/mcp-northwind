@@ -1,0 +1,72 @@
+package main
+
+import (
+	"context"
+	"log"
+	"os"
+
+	"mcp-northwind/internal/database"
+	"mcp-northwind/internal/handlers"
+
+	"github.com/modelcontextprotocol/go-sdk/mcp"
+	_ "modernc.org/sqlite"
+)
+
+func main() {
+	log.SetOutput(os.Stderr)
+
+	db, err := database.GetConnection(context.Background(), "northwind.db")
+	if err != nil {
+		log.Fatal(err)
+	}
+
+	defer db.Close()
+	log.Println("[INFO] Database connection established.")
+
+	repo := database.NewRepository(db)
+	log.Println("[INFO] Repository initialized.")
+
+	handlers := handlers.NewHandler(repo)
+	log.Println("[INFO] Handlers initialized.")
+
+	// -----------------------------------------------------------------
+	// Create MCP server instance
+	// -----------------------------------------------------------------
+	server := mcp.NewServer(&mcp.Implementation{
+		Name:    "northwind-explorerr",
+		Version: "1.0.0",
+	}, nil)
+	log.Println("[INFO] MCP Server initialized.")
+
+	// -----------------------------------------------------------------
+	// Register list_objects tool
+	// -----------------------------------------------------------------
+	mcp.AddTool(server,
+		&mcp.Tool{
+			Name:        "list_objects",
+			Description: "Returnsall tables and views in the database.",
+		},
+		handlers.ListObjectsDBToolHandler)
+	log.Println("[INFO] ListObjectsDBToolHandler registered.")
+
+	// -----------------------------------------------------------------
+	// Register describe_table_relations tool
+	// -----------------------------------------------------------------
+	mcp.AddTool(server,
+		&mcp.Tool{
+			Name:        "describe_table_relations",
+			Description: "Inspect columns, foreign keys, and related tables for a given table.",
+		},
+		handlers.DescribeTableRelationsToolHandler)
+	log.Println("[INFO] DescribeTableRelationsToolHandler registered.")
+
+	// -----------------------------------------------------------------
+	// Start server in (stdio)
+	// -----------------------------------------------------------------
+	log.Println("[INFO] MCP Server started.")
+
+	if err := server.Run(context.Background(), &mcp.StdioTransport{}); err != nil {
+		log.Fatalf("Error running MCP Server: %v", err)
+	}
+
+}
