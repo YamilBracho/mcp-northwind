@@ -1,6 +1,6 @@
 // ---------------------------------------------------------------------
 // database.go
-// Handles database connection  
+// Handles database connection
 //
 // Yamil Bracho
 // 2026-Dic-01

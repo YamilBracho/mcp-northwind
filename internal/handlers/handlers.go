@@ -1,11 +1,11 @@
 // ---------------------------------------------------------------------
 // Tool Handlers
 //
-// Define MCP Tool Handlers for the Northwind database. 
-// These handlers provide functionality to list database objects, 
+// Define MCP Tool Handlers for the Northwind database.
+// These handlers provide functionality to list database objects,
 // describe table relations, and execute read-only SQL queries.
 //
-// repository is injected into the handlers to allow for database 
+// repository is injected into the handlers to allow for database
 // operations.
 //
 // Yamil Bracho
@@ -52,7 +52,11 @@ func NewHandler(repository *database.Repository) *Handler {
 // ---------------------------------------------------------------------
 // Returns list of tables and Views
 // ---------------------------------------------------------------------
-func (h *Handler) ListObjectsDBToolHandler(ctx context.Context, _ *mcp.CallToolRequest, _ any) (*mcp.CallToolResult, any, error) {
+func (h *Handler) ListObjectsDBToolHandler(
+	ctx context.Context,
+	 _ *mcp.CallToolRequest,
+	  _ any,
+) (*mcp.CallToolResult, any, error) {
 
 	log.Printf("[INFO] Getting tables and views.")
 
@@ -74,7 +78,11 @@ func (h *Handler) ListObjectsDBToolHandler(ctx context.Context, _ *mcp.CallToolR
 // ---------------------------------------------------------------------
 // Returns table relations for a given table
 // ---------------------------------------------------------------------
-func (h *Handler) DescribeTableRelationsToolHandler(ctx context.Context, req *mcp.CallToolRequest, input TableInput) (*mcp.CallToolResult, any, error) {
+func (h *Handler) DescribeTableRelationsToolHandler(
+	ctx context.Context, 
+	req *mcp.CallToolRequest, 
+	input TableInput,
+)(*mcp.CallToolResult, any, error) {
 
 	// Validates the input table name
 	if !utils.IsValidIdentifier(input.Table) {
@@ -142,7 +150,11 @@ func (h *Handler) DescribeTableRelationsToolHandler(ctx context.Context, req *mc
 // ---------------------------------------------------------------------
 // executes SQL SELECT or WITH query and returns the result
 // ---------------------------------------------------------------------
-func (h *Handler) ExecuteReadOnlySQLToolHandler(ctx context.Context, req *mcp.CallToolRequest, input QueryInput) (*mcp.CallToolResult, any, error) {
+func (h *Handler) ExecuteReadOnlySQLToolHandler(
+	ctx context.Context, 
+	req *mcp.CallToolRequest, 
+	input QueryInput,
+) (*mcp.CallToolResult, any, error) {
 	if err := utils.IsReadOnlySQL(input.SQL); err != nil {
 		log.Printf("[ERROR] ExecuteReadOnlySQLToolHandler: Error in SQL query(%s): %v", input.SQL, err)
 		return nil, nil, err

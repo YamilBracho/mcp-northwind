@@ -4,7 +4,7 @@
 // Yamil Bracho
 // 2026-Dic-01
 // ---------------------------------------------------------------------
- 
+
 package utils
 
 import (
@@ -13,9 +13,8 @@ import (
 	"strings"
 )
 
-
 // ---------------------------------------------------------------------
-// Validates if the provided identifier is valid (alphanumeric and 
+// Validates if the provided identifier is valid (alphanumeric and
 // underscores).
 // ---------------------------------------------------------------------
 func IsValidIdentifier(identifier string) bool {
@@ -45,3 +44,4 @@ func IsReadOnlySQL(sqlQuery string) error {
 
 	return nil
 }
+

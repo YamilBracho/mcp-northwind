@@ -52,8 +52,7 @@ func main() {
 		&mcp.Tool{
 			Name:        "list_objects",
 			Description: "Returnsall tables and views in the database.",
-		},
-		handlers.ListObjectsDBToolHandler)
+		}, handlers.ListObjectsDBToolHandler)
 	log.Println("[INFO] ListObjectsDBToolHandler registered.")
 
 	// -----------------------------------------------------------------
@@ -74,9 +73,19 @@ func main() {
 		&mcp.Tool{
 			Name:        "query_sqlite",
 			Description: "Run a read-only SELECT or WITH query against Northwind SQLite",
-		},
-		handlers.ExecuteReadOnlySQLToolHandler)
+		}, handlers.ExecuteReadOnlySQLToolHandler)
 	log.Println("[INFO] ExecuteReadOnlySQLToolHandler registered.")
+
+	// -----------------------------------------------------------------
+	// Register top_selling_by_date_range tool
+	// -----------------------------------------------------------------
+	mcp.AddTool(server,
+		&mcp.Tool{
+			Name:        "top_selling_by_date_range",
+			Description: "Get the top selling products or categories within a date range",
+		},
+		handlers.TopSellingByDateRangeToolHandler)
+	log.Println("[INFO] TopSellingByDateRangeToolHandler registered.")
 
 	// -----------------------------------------------------------------
 	// Start server in (stdio)
