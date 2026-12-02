@@ -32,3 +32,4 @@ go build -o mcp-northwind.exe
 
 11) List go source file in each package 
 go list -f '{{.GoFiles}}' ./...
+

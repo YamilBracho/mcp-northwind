@@ -44,4 +44,3 @@ func IsReadOnlySQL(sqlQuery string) error {
 
 	return nil
 }
-

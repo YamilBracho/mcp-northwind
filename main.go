@@ -87,6 +87,13 @@ func main() {
 		handlers.TopSellingByDateRangeToolHandler)
 	log.Println("[INFO] TopSellingByDateRangeToolHandler registered.")
 
+	mcp.AddTool(server,
+		&mcp.Tool{
+			Name:        "sales_summary_by_period",
+			Description: "Summarize Northwind sales (orders, units sold, gross/net revenue, and average order value) grouped by year, quarter, month, or day within an optional date range.",
+		}, handlers.SalesSummaryByPeriodToolHandler)
+	log.Println("[INFO] SalesSummaryByPeriodToolHandler registered.")
+
 	// -----------------------------------------------------------------
 	// Start server in (stdio)
 	// -----------------------------------------------------------------

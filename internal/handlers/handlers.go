@@ -54,8 +54,8 @@ func NewHandler(repository *database.Repository) *Handler {
 // ---------------------------------------------------------------------
 func (h *Handler) ListObjectsDBToolHandler(
 	ctx context.Context,
-	 _ *mcp.CallToolRequest,
-	  _ any,
+	_ *mcp.CallToolRequest,
+	_ any,
 ) (*mcp.CallToolResult, any, error) {
 
 	log.Printf("[INFO] Getting tables and views.")
@@ -79,10 +79,10 @@ func (h *Handler) ListObjectsDBToolHandler(
 // Returns table relations for a given table
 // ---------------------------------------------------------------------
 func (h *Handler) DescribeTableRelationsToolHandler(
-	ctx context.Context, 
-	req *mcp.CallToolRequest, 
+	ctx context.Context,
+	req *mcp.CallToolRequest,
 	input TableInput,
-)(*mcp.CallToolResult, any, error) {
+) (*mcp.CallToolResult, any, error) {
 
 	// Validates the input table name
 	if !utils.IsValidIdentifier(input.Table) {
@@ -151,8 +151,8 @@ func (h *Handler) DescribeTableRelationsToolHandler(
 // executes SQL SELECT or WITH query and returns the result
 // ---------------------------------------------------------------------
 func (h *Handler) ExecuteReadOnlySQLToolHandler(
-	ctx context.Context, 
-	req *mcp.CallToolRequest, 
+	ctx context.Context,
+	req *mcp.CallToolRequest,
 	input QueryInput,
 ) (*mcp.CallToolResult, any, error) {
 	if err := utils.IsReadOnlySQL(input.SQL); err != nil {

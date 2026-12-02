@@ -29,10 +29,10 @@ import (
 // date range.
 // ---------------------------------------------------------------------
 func (h *Handler) TopSellingByDateRangeToolHandler(
-	ctx context.Context, 
-	req *mcp.CallToolRequest, 
+	ctx context.Context,
+	req *mcp.CallToolRequest,
 	input domain.TopSellingInput,
-)(*mcp.CallToolResult, any, error) {
+) (*mcp.CallToolResult, any, error) {
 
 	response, err := h.repository.GetProductCategorySales(ctx, input)
 	payload, err := json.MarshalIndent(response, "", "  ")
@@ -45,7 +45,20 @@ func (h *Handler) TopSellingByDateRangeToolHandler(
 	}, nil, nil
 }
 
+func (h *Handler) SalesSummaryByPeriodToolHandler(
+	ctx context.Context,
+	req *mcp.CallToolRequest,
+	input domain.SalesSummaryInput,
+) (*mcp.CallToolResult, any, error) {
 
+	response, err := h.repository.GetSalesSummaryByPeriod(ctx, input)
+	payload, err := json.MarshalIndent(response, "", "  ")
+	if err != nil {
+		return nil, nil, err
+	}
 
+	return &mcp.CallToolResult{
+		Content: []mcp.Content{&mcp.TextContent{Text: string(payload)}},
+	}, nil, nil
 
-
+}
