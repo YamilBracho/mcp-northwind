@@ -20,7 +20,7 @@ import (
 	"errors"
 	"fmt"
 	"log"
-	"mcp-northwind/internal/database"
+	"mcp-northwind/internal/repository"
 	"mcp-northwind/internal/utils"
 	"strings"
 
@@ -37,13 +37,13 @@ type QueryInput struct {
 }
 
 type Handler struct {
-	repository *database.Repository
+	repository *repository.Repository
 }
 
 // ---------------------------------------------------------------------
 // Creates new Handler instance with the provided repository
 // ---------------------------------------------------------------------
-func NewHandler(repository *database.Repository) *Handler {
+func NewHandler(repository *repository.Repository) *Handler {
 	return &Handler{
 		repository: repository,
 	}
@@ -58,12 +58,11 @@ func (h *Handler) ListObjectsDBToolHandler(
 	_ any,
 ) (*mcp.CallToolResult, any, error) {
 
-	log.Printf("[INFO] Getting tables and views.")
+	log.Printf("[INFO] Getting tables and views.")	
 
-	objList, err := h.repository.GetTablesAndViews(ctx)
+	objList, err := h.repository.GetTablesAndViews()
 	if err != nil {
-		log.Printf("[ERROR] Error getting tables and views from the database: %v", err)
-		return nil, nil, fmt.Errorf("Error getting tables and views from the database: %w", err)
+		return nil, nil, err
 	}
 
 	payload, _ := json.MarshalIndent(objList, "", "  ")

@@ -14,6 +14,7 @@ import (
 
 	"mcp-northwind/internal/database"
 	"mcp-northwind/internal/handlers"
+	"mcp-northwind/internal/repository"
 
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 	_ "modernc.org/sqlite"
@@ -30,7 +31,7 @@ func main() {
 	defer db.Close()
 	log.Println("[INFO] Database connection established.")
 
-	repo := database.NewRepository(db)
+	repo := repository.NewRepository(db)
 	log.Println("[INFO] Repository initialized.")
 
 	handlers := handlers.NewHandler(repo)

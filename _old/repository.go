@@ -1,3 +1,4 @@
+
 // ---------------------------------------------------------------------
 // repository.go
 // Handles database operations
@@ -628,3 +629,4 @@ func (r *Repository) querySalesSummaryByPeriod(
 
 	return result, nil
 }
+

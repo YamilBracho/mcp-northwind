@@ -45,6 +45,12 @@ func (h *Handler) TopSellingByDateRangeToolHandler(
 	}, nil, nil
 }
 
+// ---------------------------------------------------------------------
+// SalesSummaryByPeriodToolHandler handles the
+// "sales_summary_by_period" tool.
+// It retrieves a summary of sales data aggregated by a specified period
+// (e.g., daily, weekly, monthly).
+// ---------------------------------------------------------------------
 func (h *Handler) SalesSummaryByPeriodToolHandler(
 	ctx context.Context,
 	req *mcp.CallToolRequest,
