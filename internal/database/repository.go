@@ -1,3 +1,12 @@
+// ---------------------------------------------------------------------
+// repository.go
+// Handles database operations
+// Use dependency injection to pass the database connection to the 
+//
+// Yamil Bracho
+// 2026-Dic-01
+// ---------------------------------------------------------------------
+
 package database
 
 import (
@@ -9,16 +18,24 @@ import (
 	"strings"
 )
 
+// ---------------------------------------------------------------------
+// Repository struct to hold the database connection
+// ---------------------------------------------------------------------	
 type Repository struct {
 	DB *sql.DB
 }
 
+// ---------------------------------------------------------------------
+// NewRepository creates a new Repository instance with the provided 
+// database connection
+// ---------------------------------------------------------------------
 func NewRepository(db *sql.DB) *Repository {
 	return &Repository{DB: db}
 }
 
 // ---------------------------------------------------------------------
-//
+// returns a list of all tables and views in the database, excluding 
+// system tables.
 // ---------------------------------------------------------------------
 func (r *Repository) GetTablesAndViews(ctx context.Context) ([]domain.DbObject, error) {
 	emptyList := []domain.DbObject{}
@@ -56,7 +73,7 @@ func (r *Repository) GetTablesAndViews(ctx context.Context) ([]domain.DbObject, 
 }
 
 // ---------------------------------------------------------------------
-//
+// returns a list of foreign keys for the specified table
 // ---------------------------------------------------------------------
 func (r *Repository) GetForeignKeys(ctx context.Context, tableName string) ([]domain.ForeignKeyInfo, error) {
 	emptyList := []domain.ForeignKeyInfo{}
@@ -89,6 +106,10 @@ func (r *Repository) GetForeignKeys(ctx context.Context, tableName string) ([]do
 	return foreignKeys, nil
 }
 
+// ---------------------------------------------------------------------
+// returns a list of all tables in the database, excluding system tables 
+// and the specified table to exclude.
+// ---------------------------------------------------------------------
 func (r *Repository) GetTablesExceptOne(ctx context.Context, excludeTable string) ([]string, error) {
 
 	emptyList := []string{}
@@ -126,6 +147,8 @@ func (r *Repository) GetTablesExceptOne(ctx context.Context, excludeTable string
 
 // ---------------------------------------------------------------------
 // executes SQL SELECT or WITH query and returns the result
+// Returns a slice of maps, where each map represents a row with column 
+// names as keys and their corresponding values.
 // ---------------------------------------------------------------------
 func (r *Repository) ExecuteReadOnlySQL(ctx context.Context, sqlQuery string, limit int) ([]map[string]any, error) {
 

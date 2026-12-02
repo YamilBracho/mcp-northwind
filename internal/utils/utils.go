@@ -1,3 +1,10 @@
+// ---------------------------------------------------------------------
+// some useful utility functions for the MCP Tool
+//
+// Yamil Bracho
+// 2026-Dic-01
+// ---------------------------------------------------------------------
+ 
 package utils
 
 import (
@@ -6,6 +13,11 @@ import (
 	"strings"
 )
 
+
+// ---------------------------------------------------------------------
+// Validates if the provided identifier is valid (alphanumeric and 
+// underscores).
+// ---------------------------------------------------------------------
 func IsValidIdentifier(identifier string) bool {
 	if identifier == "" {
 		return false

@@ -1,9 +1,17 @@
 // ---------------------------------------------------------------------
-// Toosl Handlers
+// Tool Handlers
+//
+// Define MCP Tool Handlers for the Northwind database. 
+// These handlers provide functionality to list database objects, 
+// describe table relations, and execute read-only SQL queries.
+//
+// repository is injected into the handlers to allow for database 
+// operations.
 //
 // Yamil Bracho
 // 2026-Dic-01
 // ---------------------------------------------------------------------
+
 package handlers
 
 import (
@@ -140,6 +148,7 @@ func (h *Handler) ExecuteReadOnlySQLToolHandler(ctx context.Context, req *mcp.Ca
 		return nil, nil, err
 	}
 
+	// Executes query
 	records, err := h.repository.ExecuteReadOnlySQL(ctx, input.SQL, input.Limit)
 	if err != nil {
 		log.Printf("[ERROR] ExecuteReadOnlySQLToolHandler: Error executing SQL query(%s): %v", input.SQL, err)

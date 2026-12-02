@@ -1,3 +1,10 @@
+// ---------------------------------------------------------------------
+// main.go
+// Entry point for the Northwind MCP server application.
+//
+// Yamil Bracho
+// 2026-Dic-01
+// ---------------------------------------------------------------------
 package main
 
 import (
@@ -60,6 +67,9 @@ func main() {
 		handlers.DescribeTableRelationsToolHandler)
 	log.Println("[INFO] DescribeTableRelationsToolHandler registered.")
 
+	// -----------------------------------------------------------------
+	// Register execute_read_only_sql tool
+	// -----------------------------------------------------------------
 	mcp.AddTool(server,
 		&mcp.Tool{
 			Name:        "query_sqlite",
